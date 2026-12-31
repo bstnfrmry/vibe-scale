@@ -1,0 +1,9 @@
+.DS_Store
+build*/
+.build/
+VibeScale.xcodeproj/
+xcuserdata/
+
+# Local planning files and personal health data
+/BRIEF.md
+/brief/

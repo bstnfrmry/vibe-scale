@@ -1,0 +1,53 @@
+name: VibeScale
+options:
+  bundleIdPrefix: com.bastien
+  deploymentTarget: { iOS: "26.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: 29XMPG3827
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+packages:
+  ScaleCore: { path: Core }
+targets:
+  VibeScale:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: ScaleCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bastien.vibescale
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    entitlements:
+      path: App/VibeScale.entitlements
+      properties: { com.apple.developer.healthkit: true }
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Vibe Scale
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: { UIColorName: "" }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Vibe Scale reads the number on your scale. It never saves a picture.
+        NSHealthShareUsageDescription: Vibe Scale shows the weights you already have.
+        NSHealthUpdateUsageDescription: Vibe Scale saves your weight, and corrects or deletes the ones it saved.
+  VibeScaleUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AppUITests]
+    dependencies: [{ target: VibeScale }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: com.bastien.vibescale.uitests } }
+schemes:
+  VibeScale:
+    build: { targets: { VibeScale: all } }
+    test: { targets: [VibeScaleUITests] }

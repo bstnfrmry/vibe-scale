@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".45" r=".62"><stop offset="0" stop-color="#2c0a12"/><stop offset=".55" stop-color="#14070a"/><stop offset="1" stop-color="#070506"/></radialGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="110" y1="80" x2="400" y2="380"><stop offset="0" stop-color="#ff5a68"/><stop offset=".5" stop-color="#ff2945"/><stop offset="1" stop-color="#f0002c"/></linearGradient>
+<filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+<filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+<path id="dial" d="M124 346A172 172 0 1 1 388 346M256 236L330 150M256 236V236" fill="none" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<use href="#dial" stroke="#ff1030" opacity=".6" filter="url(#b1)"/>
+<use href="#dial" stroke="#ff2945" opacity=".5" filter="url(#b2)"/>
+<use href="#dial" stroke="url(#g)"/>
+<path d="M81 434H223L242 408L270 459L291 434H431" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
